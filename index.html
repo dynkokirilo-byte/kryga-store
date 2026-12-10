@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Магазин KRYGA</title>
+  <meta name="claude:search" content="Демонстраційний сайт інтернет-магазину зимового одягу KRYGA: пуховики, трикотаж, взуття й аксесуари. Відвідувач гортає анімовану головну сторінку, фільтрує каталог, додає товари в кошик і обране, підбирає пуховик за температурою та переглядає горизонтальний лукбук. Світлий преміальний дизайн із великим логотипом, що тріскає як крига, фото засніженого лісу та легким снігопадом. Схоже на сайти скандинавських брендів верхнього одягу.">
+  <meta name="description" content="KRYGA — пуховики до −35°, вовняний трикотаж і зимове взуття. Демонстраційний інтернет-магазин для портфоліо.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1215'/%3E%3Cpath d='M14 46 25 17l9 15 6-9 10 23z' fill='%23fff'/%3E%3Cpath d='M14 46l11-8 9 3 6-5 10 10z' fill='%23ff4d17'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Inter+Tight:wght@400;500;600&display=swap">
+  <link rel="preload" as="image" href="img/hero-forest.webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (!sessionStorage.getItem('kryga-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('has-intro'); } catch (e) {}
+  </script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2s-7.6-4.6-7.6-10.4A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.6 2.5c0 5.8-7.6 10.4-7.6 10.4Z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4.8 8.2h14.4l-1.1 12.3H5.9L4.8 8.2Z"/><path d="M8.8 8.2V6.8a3.2 3.2 0 0 1 6.4 0v1.4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15m-5.5-5.5L19.5 12 14 17.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.8 6.5h11v9.8h-11zM13.8 9.8h4.1l3.3 3.4v3.1h-7.4"/><circle cx="6.8" cy="17.6" r="1.7"/><circle cx="17.3" cy="17.6" r="1.7"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24"><path d="M4.5 9.5h10.2a5 5 0 0 1 0 10H8.5"/><path d="M8.5 5.5l-4 4 4 4"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.8" y="5.8" width="18.4" height="12.8" rx="2.2"/><path d="M2.8 10h18.4M6.5 14.8h4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 5 6v5.3c0 4.4 2.9 7.8 7 9.5 4.1-1.7 7-5.1 7-9.5V6l-7-2.8Z"/><path d="m9 12.1 2.1 2.1 4-4.1"/></symbol>
+  <symbol id="i-flake" viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 3.8 12 6.2l2.5-2.4M9.5 20.2 12 17.8l2.5 2.4"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Перейти до вмісту</a>
+
+<!-- Прелоадер: екран розколюється по лінії криги -->
+<div class="pl" id="pl" aria-hidden="true">
+  <div class="pl__half pl__half--top">
+    <div class="pl__in">
+      <div class="pl__mark"><span>K</span><span>R</span><span>Y</span><span>G</span><span>A</span></div>
+      <div class="pl__meta"><span class="pl__temp" data-pl-temp>0°</span><span>Колекція Зима ’26</span></div>
+    </div>
+  </div>
+  <div class="pl__half pl__half--bot">
+    <div class="pl__in">
+      <div class="pl__mark"><span>K</span><span>R</span><span>Y</span><span>G</span><span>A</span></div>
+      <div class="pl__meta"><span class="pl__temp" data-pl-temp>0°</span><span>Колекція Зима ’26</span></div>
+    </div>
+  </div>
+  <div class="pl__bar"><span data-pl-bar></span></div>
+</div>
+
+<!-- Шапка -->
+<div class="topbar" id="topbar">
+  <div class="announce" aria-label="Оголошення">
+    <p class="is-in">Безкоштовна доставка від 3 000 ₴ по всій Україні</p>
+    <p>Обмін і повернення протягом 30 днів</p>
+    <p>−10% на перше замовлення за підписку</p>
+  </div>
+  <header class="hdr">
+    <button class="burger" type="button" data-open="menu" aria-label="Відкрити меню" aria-controls="mmenu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="hdr__nav" aria-label="Основна навігація">
+      <a href="#catalog" data-filter="puffers">Пуховики</a>
+      <a href="#catalog" data-filter="clothing">Одяг</a>
+      <a href="#catalog" data-filter="shoes">Взуття</a>
+      <a href="#lookbook">Лукбук</a>
+      <a href="#thermo">Термопідбір</a>
+    </nav>
+    <a class="logo" href="#top" aria-label="KRYGA, на початок сторінки">KRYGA</a>
+    <div class="hdr__tools">
+      <button class="ico" type="button" data-open="search" aria-label="Пошук"><svg><use href="#i-search"/></svg></button>
+      <button class="ico ico--fav" type="button" data-open="fav" aria-label="Обране"><svg><use href="#i-heart"/></svg><span class="badge" data-count="fav">0</span></button>
+      <button class="ico" type="button" data-open="cart" aria-label="Кошик"><svg><use href="#i-bag"/></svg><span class="badge" data-count="cart">0</span></button>
+    </div>
+  </header>
+</div>
+
+<main id="main">
+
+  <!-- 1. Герой -->
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="mast" aria-hidden="true">
+      <div class="mark" data-mark>
+        <div class="mark__p mark__p--a"><span>K</span><span>R</span><span>Y</span><span>G</span><span>A</span></div>
+        <div class="mark__p mark__p--b"><span>K</span><span>R</span><span>Y</span><span>G</span><span>A</span></div>
+      </div>
+    </div>
+    <div class="hero__stage">
+      <div class="hero__media">
+        <div class="hero__zoom">
+          <img src="img/hero-forest.webp" width="2400" height="1600" alt="Людина в помаранчевому пуховику з капюшоном дивиться на засніжений ялиновий ліс" fetchpriority="high" decoding="async">
+        </div>
+        <canvas class="snow" aria-hidden="true"></canvas>
+      </div>
+      <div class="hero__copy">
+        <p class="hero__label"><span class="dot"></span>Колекція Зима ’26</p>
+        <h1 class="hero__title" id="heroTitle" data-split>Створено для справжньої зими</h1>
+        <p class="hero__sub">Пуховики до −35°, вовняний трикотаж і взуття на підошві, що не ковзає на льоду.</p>
+        <div class="hero__cta">
+          <a class="btn btn--light" href="#catalog"><span class="btn__w"><span class="btn__t" data-t="До каталогу">До каталогу</span></span></a>
+          <a class="btn btn--glass" href="#thermo"><span class="btn__w"><span class="btn__t" data-t="Підібрати пуховик">Підібрати пуховик</span></span></a>
+        </div>
+      </div>
+      <p class="hero__cue" aria-hidden="true"><span class="hero__line"></span>Гортай</p>
+    </div>
+  </section>
+
+  <!-- 2. Маніфест -->
+  <section class="intro" aria-label="Про бренд">
+    <div class="wrap">
+      <p class="intro__text" data-scrub-words>Ми шиємо для міста, де зима триває п’ять місяців. <span class="pill"><img src="img/pill-knit.webp" alt="" width="360" height="200" loading="lazy"></span> Вовна гріє навіть мокрою, <span class="pill"><img src="img/pill-zip.webp" alt="" width="360" height="200" loading="lazy"></span> пух не боїться снігу, а <span class="pill"><img src="img/pill-boots.webp" alt="" width="360" height="200" loading="lazy"></span> підошва впевнено тримає на льоду.</p>
+      <ul class="facts">
+        <li class="fact" data-reveal="up">
+          <p class="fact__num"><span data-count-to="800">800</span><small>FP</small></p>
+          <p class="fact__txt">Пружність пуху в моделі «Говерла»: що вище число, то більше тепла на кожен грам.</p>
+        </li>
+        <li class="fact" data-reveal="up">
+          <p class="fact__num"><span data-count-to="-35" data-prefix="−">−35</span><small>°C</small></p>
+          <p class="fact__txt">Нижня межа комфорту нашого найтеплішого пуховика, перевірена в Карпатах.</p>
+        </li>
+        <li class="fact" data-reveal="up">
+          <p class="fact__num"><span data-count-to="30">30</span><small>днів</small></p>
+          <p class="fact__txt">На обмін і повернення. Без пояснень і з безкоштовною доставкою назад.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Категорії -->
+  <section class="cats" id="categories" aria-labelledby="catsTitle">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="catsTitle" data-split>Обери свою зиму</h2>
+        <p class="lead" data-reveal="up">Від легкого пуховика на мокрий грудень до черевиків для засніжених Карпат.</p>
+      </div>
+      <div class="cats__row">
+        <a class="cat" href="#catalog" data-filter="puffers" data-cursor="Відкрити">
+          <div class="cat__img" data-reveal="img"><img src="img/cat-puffers.webp" width="1200" height="2133" alt="Жінка в чорному пуховику сидить на світлому студійному тлі" loading="lazy"></div>
+          <div class="cat__info"><span class="cat__name">Пуховики</span><span class="cat__count">24 моделі</span></div>
+          <span class="cat__go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="cat" href="#catalog" data-filter="clothing" data-cursor="Відкрити">
+          <div class="cat__img" data-reveal="img"><img src="img/cat-clothing.webp" width="1000" height="1500" alt="Жінка в пальті кольору кемел біля цегляної стіни" loading="lazy"></div>
+          <div class="cat__info"><span class="cat__name">Одяг</span><span class="cat__count">36 моделей</span></div>
+          <span class="cat__go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="cat" href="#catalog" data-filter="shoes" data-cursor="Відкрити">
+          <div class="cat__img" data-reveal="img"><img src="img/cat-shoes.webp" width="1200" height="800" alt="Бордові шкіряні черевики на засніженій дорозі" loading="lazy"></div>
+          <div class="cat__info"><span class="cat__name">Взуття</span><span class="cat__count">18 моделей</span></div>
+          <span class="cat__go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Каталог -->
+  <section class="catalog" id="catalog" aria-labelledby="catalogTitle">
+    <div class="wrap">
+      <div class="head head--row">
+        <h2 class="h2" id="catalogTitle" data-split>Бестселери сезону</h2>
+        <div class="tabs" role="tablist" aria-label="Фільтр каталогу">
+          <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="all">Усе</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="puffers">Пуховики</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="clothing">Одяг</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="shoes">Взуття</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="acc">Аксесуари</button>
+          <span class="tabs__ink" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+      <div class="catalog__more">
+        <a class="btn btn--line" href="#catalog" data-demo><span class="btn__w"><span class="btn__t" data-t="Увесь каталог: 128 товарів">Увесь каталог: 128 товарів</span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Термопідбір -->
+  <section class="thermo" id="thermo" aria-labelledby="thermoTitle">
+    <div class="wrap thermo__in">
+      <div class="thermo__main">
+        <h2 class="h2" id="thermoTitle" data-split>Термопідбір</h2>
+        <p class="lead">Обери температуру, за якої ти найчастіше виходиш з дому, і ми підкажемо, який пуховик тобі потрібен.</p>
+        <div class="readout" aria-live="polite">
+          <p class="readout__num"><span id="tNum">−18</span><span class="readout__deg">°C</span></p>
+          <p class="readout__mood" id="tMood">Морозний ранок</p>
+        </div>
+        <div class="range">
+          <label class="sr-only" for="tRange">Температура повітря, градусів нижче нуля</label>
+          <input type="range" id="tRange" min="0" max="35" step="1" value="18" aria-valuetext="мінус 18 градусів">
+          <div class="range__ticks" aria-hidden="true"><span>0°</span><span>−5°</span><span>−10°</span><span>−15°</span><span>−20°</span><span>−25°</span><span>−30°</span><span>−35°</span></div>
+        </div>
+        <div class="bars" id="tBars" aria-label="Діапазони комфорту моделей"></div>
+      </div>
+      <article class="tcard" id="tCard" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <!-- 6. Лукбук -->
+  <section class="look" id="lookbook" aria-labelledby="lookTitle">
+    <div class="look__pin">
+      <div class="wrap look__head">
+        <div>
+          <h2 class="h2" id="lookTitle" data-split>Лукбук Зима ’26</h2>
+          <p class="lead">Шість образів для міста, лісу й гір.</p>
+        </div>
+        <div class="look__nav">
+          <div class="look__progress" aria-hidden="true"><span></span></div>
+          <div class="look__btns">
+            <button class="round" type="button" data-look="-1" aria-label="Попередній образ"><svg style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
+            <button class="round" type="button" data-look="1" aria-label="Наступний образ"><svg><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="look__viewport" id="lookViewport" tabindex="0" aria-label="Галерея образів, гортай вбік">
+        <div class="look__track" id="lookTrack">
+          <figure class="look__item">
+            <div class="look__img" data-cursor="Гортай"><img src="img/look-coat.webp" width="1500" height="2250" alt="Жінка в довгому чорному пальті й хутряній шапці на засніженому полі" loading="lazy"></div>
+            <figcaption><b>Перший сніг</b><span>Довге пальто й шапка-вушанка</span></figcaption>
+          </figure>
+          <figure class="look__item look__item--wide">
+            <div class="look__img" data-cursor="Гортай"><img src="img/look-city.webp" width="1600" height="1067" alt="Людина в гірчичному пуховику з рюкзаком іде засніженою вулицею" loading="lazy"></div>
+            <figcaption><b>Місто після снігопаду</b><span>Пуховик гірчичного кольору й міський рюкзак</span></figcaption>
+          </figure>
+          <figure class="look__item">
+            <div class="look__img" data-cursor="Гортай"><img src="img/look-forest.webp" width="1200" height="1728" alt="Жінка в стьобаному пуховику кольору хакі в засніженому лісі" loading="lazy"></div>
+            <figcaption><b>Ранок у лісі</b><span>Стьобаний пуховик кольору хакі</span></figcaption>
+          </figure>
+          <figure class="look__item">
+            <div class="look__img" data-cursor="Гортай"><img src="img/look-breath.webp" width="1500" height="2250" alt="Чорно-біле фото жінки в пуховику, видно пару від подиху на морозі" loading="lazy"></div>
+            <figcaption><b>−18° о сьомій ранку</b><span>Пуховик «Близниця» й в’язаний шарф</span></figcaption>
+          </figure>
+          <figure class="look__item">
+            <div class="look__img" data-cursor="Гортай"><img src="img/look-olive.webp" width="1200" height="1500" alt="Хлопець в об’ємному оливковому пуховику на тлі зимового пагорба" loading="lazy"></div>
+            <figcaption><b>Дорога в Карпати</b><span>Об’ємний пуховик оливкового кольору</span></figcaption>
+          </figure>
+          <figure class="look__item">
+            <div class="look__img" data-cursor="Гортай"><img src="img/look-beanie.webp" width="1200" height="1800" alt="Усміхнена жінка в яскраво-помаранчевій шапці" loading="lazy"></div>
+            <figcaption><b>Яскравий акцент</b><span>Рубчаста шапка сигнального кольору</span></figcaption>
+          </figure>
+          <a class="look__end" href="#catalog">
+            <span class="look__end-t">Зібрати свій образ</span>
+            <span class="look__end-go"><svg><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Переваги -->
+  <section class="perks" aria-label="Сервіс">
+    <div class="wrap perks__row">
+      <div class="perk" data-reveal="up"><svg><use href="#i-truck"/></svg><h3>Доставка за 1–2 дні</h3><p>Новою поштою або кур’єром по Києву. Безкоштовно від 3 000 ₴.</p></div>
+      <div class="perk" data-reveal="up"><svg><use href="#i-return"/></svg><h3>30 днів на повернення</h3><p>Обміняємо розмір або повернемо гроші, якщо річ не підійшла.</p></div>
+      <div class="perk" data-reveal="up"><svg><use href="#i-card"/></svg><h3>Оплата частинами</h3><p>До чотирьох платежів без переплат просто під час оформлення.</p></div>
+      <div class="perk" data-reveal="up"><svg><use href="#i-shield"/></svg><h3>Два роки гарантії</h3><p>Безкоштовно замінимо блискавку, кнопку чи фурнітуру.</p></div>
+    </div>
+  </section>
+
+  <!-- 8. Підписка -->
+  <section class="news" id="subscribe" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="news__card">
+        <div class="news__media" data-reveal="img"><img src="img/news-laugh.webp" width="1000" height="1500" alt="Усміхнена жінка в білому пуховику серед засніжених ялин" loading="lazy"></div>
+        <div class="news__body">
+          <h2 class="h2" id="newsTitle" data-split>−10% на перше замовлення</h2>
+          <p class="lead">Раз на два тижні: новинки, закриті розпродажі й поради, як доглядати за пухом. Жодного спаму.</p>
+          <form class="news__form" id="newsForm" novalidate>
+            <label class="sr-only" for="newsEmail">Електронна пошта</label>
+            <input type="email" id="newsEmail" name="email" placeholder="Твоя пошта" autocomplete="email" required>
+            <button class="btn" type="submit"><span class="btn__w"><span class="btn__t" data-t="Підписатися">Підписатися</span></span></button>
+          </form>
+          <p class="news__note" id="newsNote">Натискаючи кнопку, ти погоджуєшся з політикою конфіденційності.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Футер -->
+<footer class="ftr">
+  <div class="wrap ftr__top">
+    <div class="ftr__col ftr__col--lead">
+      <p class="ftr__claim">Тепло без зайвої ваги. Шиємо в Україні з 2016 року.</p>
+      <div class="ftr__social"><a href="#" data-demo>Instagram</a><a href="#" data-demo>Telegram</a><a href="#" data-demo>TikTok</a></div>
+    </div>
+    <nav class="ftr__col" aria-label="Магазин">
+      <h3>Магазин</h3>
+      <a href="#catalog" data-filter="puffers">Пуховики</a><a href="#catalog" data-filter="clothing">Одяг</a><a href="#catalog" data-filter="shoes">Взуття</a><a href="#catalog" data-filter="acc">Аксесуари</a><a href="#lookbook">Лукбук</a>
+    </nav>
+    <nav class="ftr__col" aria-label="Допомога">
+      <h3>Допомога</h3>
+      <a href="#" data-demo>Доставка й оплата</a><a href="#" data-demo>Обмін і повернення</a><a href="#" data-demo>Таблиця розмірів</a><a href="#" data-demo>Догляд за пухом</a>
+    </nav>
+    <div class="ftr__col">
+      <h3>Контакти</h3>
+      <p>+380 44 000 26 26<br>hello@kryga.example</p>
+      <p>Київ, вул. Зимова, 26<br>Щодня 10:00–21:00</p>
+    </div>
+  </div>
+  <div class="ftr__mast" aria-hidden="true">
+    <div class="mark mark--ftr" data-mark-ftr>
+      <div class="mark__p mark__p--a"><span>K</span><span>R</span><span>Y</span><span>G</span><span>A</span></div>
+      <div class="mark__p mark__p--b"><span>K</span><span>R</span><span>Y</span><span>G</span><span>A</span></div>
+    </div>
+  </div>
+  <div class="wrap ftr__bottom">
+    <p>© 2026 KRYGA</p>
+    <p>Демонстраційний проєкт для портфоліо: бренд, товари й ціни вигадані. Фото: Unsplash.</p>
+  </div>
+</footer>
+
+<!-- Шари поверх сторінки -->
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Кошик і обране" hidden>
+  <div class="drawer__head">
+    <div class="drawer__tabs" role="tablist">
+      <button class="dtab" type="button" role="tab" data-dtab="cart">Кошик <span data-count-txt="cart">0</span></button>
+      <button class="dtab" type="button" role="tab" data-dtab="fav">Обране <span data-count-txt="fav">0</span></button>
+    </div>
+    <button class="round round--sm" type="button" data-close aria-label="Закрити"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="drawer__body" id="drawerBody" data-lenis-prevent></div>
+  <div class="drawer__foot" id="drawerFoot"></div>
+</aside>
+
+<div class="qv" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvTitle" hidden>
+  <div class="qv__box" data-lenis-prevent>
+    <button class="round round--sm qv__close" type="button" data-close aria-label="Закрити"><svg><use href="#i-close"/></svg></button>
+    <div class="qv__content" id="qvContent"></div>
+  </div>
+</div>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Пошук" hidden>
+  <div class="search__box">
+    <div class="wrap">
+      <div class="search__row">
+        <svg class="search__ico"><use href="#i-search"/></svg>
+        <label class="sr-only" for="searchInput">Пошук товарів</label>
+        <input id="searchInput" type="search" placeholder="Пуховик, челсі, светр…" autocomplete="off">
+        <button class="round round--sm" type="button" data-close aria-label="Закрити пошук"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="search__hints" id="searchHints">
+        <span>Часто шукають:</span>
+        <button type="button" class="chip" data-q="пуховик">пуховик</button>
+        <button type="button" class="chip" data-q="челсі">челсі</button>
+        <button type="button" class="chip" data-q="светр">светр</button>
+        <button type="button" class="chip" data-q="шапка">шапка</button>
+      </div>
+      <div class="search__res" id="searchRes" data-lenis-prevent></div>
+    </div>
+  </div>
+</div>
+
+<nav class="mmenu" id="mmenu" aria-label="Мобільне меню" hidden>
+  <div class="mmenu__links">
+    <a href="#catalog" data-filter="puffers"><span>Пуховики</span></a>
+    <a href="#catalog" data-filter="clothing"><span>Одяг</span></a>
+    <a href="#catalog" data-filter="shoes"><span>Взуття</span></a>
+    <a href="#catalog" data-filter="acc"><span>Аксесуари</span></a>
+    <a href="#lookbook"><span>Лукбук</span></a>
+    <a href="#thermo"><span>Термопідбір</span></a>
+  </div>
+  <div class="mmenu__foot">
+    <p>+380 44 000 26 26</p>
+    <p>Щодня 10:00–21:00</p>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/Flip.min.js" defer></script>
+<script src="js/vendor/lenis.min.js" defer></script>
+<script src="js/data.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
